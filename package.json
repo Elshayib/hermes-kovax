@@ -1,0 +1,15 @@
+{
+  "name": "kovax-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "KovaX Desktop build and JS test runner (no runtime dependencies).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Elshayib/hermes-kovax"
+  },
+  "scripts": {
+    "test": "node --test tests/js/core.test.mjs tests/js/scenarios.test.mjs tests/js/cursor_fallback.test.mjs tests/integration/app_flow.test.mjs"
+  }
+}

@@ -1,0 +1,17 @@
+name: kovax
+version: "1.0.0"
+manifest_version: 2
+api_version: 1
+description: >-
+  KovaX — an original, local-first aim trainer game inside Hermes Desktop with 32
+  scenarios across 9 simulation archetypes, a 9-task benchmark with ranks, guided
+  routines, Daily Spark, Custom Lab share codes, per-run analytics, an 8-axis
+  skill radar, achievements and rule-based coaching. 100% local and offline.
+author: Elshayib
+license: MIT
+homepage: https://github.com/Elshayib/hermes-kovax
+requires_hermes: ">=0.22.6"
+platforms: [windows, macos, linux]
+tags: [game, aim-trainer, desktop, kovax]
+provides_tools: [kovax_open, kovax_scenarios, kovax_stats, kovax_recommend, kovax_history, kovax_routines]
+provides_hooks: []

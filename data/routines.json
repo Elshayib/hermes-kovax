@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "routines": [
+    {
+      "id": "builtin-warmup",
+      "name": "Quick Warmup",
+      "description": "A balanced four-and-a-half-minute wake-up: static clicks, popcorn, flicks, switching, smooth tracking and a reflex finisher.",
+      "items": [
+        {
+          "scenario_id": "static-grid",
+          "duration_s": 45,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "popcorn-rush",
+          "duration_s": 45,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "flick-gate",
+          "duration_s": 45,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "switchyard",
+          "duration_s": 45,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "smooth-orbit",
+          "duration_s": 45,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "reflex-gate",
+          "duration_s": 45,
+          "rounds": 1
+        }
+      ]
+    },
+    {
+      "id": "builtin-flick",
+      "name": "Flick Lab",
+      "description": "Four minutes of progressive flick work: narrow gates, wide flicks, micro adjustments, elevated flicks, 360 turns and a switching finisher.",
+      "items": [
+        {
+          "scenario_id": "flick-gate",
+          "duration_s": 45,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "flick-wide",
+          "duration_s": 45,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "micro-flick",
+          "duration_s": 30,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "elevated-flick",
+          "duration_s": 30,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "flick-360",
+          "duration_s": 30,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "switchyard",
+          "duration_s": 60,
+          "rounds": 1
+        }
+      ]
+    },
+    {
+      "id": "builtin-tracking",
+      "name": "Tracking Endurance",
+      "description": "Four minutes of tracking: orbits, horizontal zigzags, reactive strafes, precision control and long holds.",
+      "items": [
+        {
+          "scenario_id": "smooth-orbit",
+          "duration_s": 60,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "smooth-strafe",
+          "duration_s": 45,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "reactive-strafe",
+          "duration_s": 45,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "control-track",
+          "duration_s": 30,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "long-track",
+          "duration_s": 60,
+          "rounds": 1
+        }
+      ]
+    },
+    {
+      "id": "builtin-precision",
+      "name": "Precision Reset",
+      "description": "Three minutes of slow, deliberate micro-precision work across clicking, flicking, switching and tracking.",
+      "items": [
+        {
+          "scenario_id": "static-micro",
+          "duration_s": 30,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "micro-flick",
+          "duration_s": 30,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "headhunter-switch",
+          "duration_s": 30,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "micro-track",
+          "duration_s": 30,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "popcorn-precision",
+          "duration_s": 30,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "control-track",
+          "duration_s": 30,
+          "rounds": 1
+        }
+      ]
+    },
+    {
+      "id": "builtin-switching",
+      "name": "Switch Speed",
+      "description": "Three minutes of target-to-target switching: moving targets, sprints, evasive targets, headshots and strafing shots.",
+      "items": [
+        {
+          "scenario_id": "switchyard",
+          "duration_s": 45,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "switch-sprint",
+          "duration_s": 30,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "evasive-switch",
+          "duration_s": 30,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "headhunter-switch",
+          "duration_s": 30,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "strafe-shots",
+          "duration_s": 45,
+          "rounds": 1
+        }
+      ]
+    },
+    {
+      "id": "builtin-ranked",
+      "name": "Ranked Ready",
+      "description": "Six minutes of benchmark-style tasks in one sitting to get you ready for a ranked attempt.",
+      "items": [
+        {
+          "scenario_id": "static-grid",
+          "duration_s": 45,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "flick-gate",
+          "duration_s": 45,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "smooth-orbit",
+          "duration_s": 60,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "reactive-strafe",
+          "duration_s": 60,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "switchyard",
+          "duration_s": 90,
+          "rounds": 1
+        },
+        {
+          "scenario_id": "reflex-gate",
+          "duration_s": 60,
+          "rounds": 1
+        }
+      ]
+    }
+  ]
+}
