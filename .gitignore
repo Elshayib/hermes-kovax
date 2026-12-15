@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Generated / local artifacts
+tests/integration/harness/dist/
+plugin-data/
+kovax.db
+kovax.db-*
+*.log
+*.tmp
+tmp/
+scratch/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Keep tracked QA sources, fixtures and screenshots:
+#   tests/**, docs/screenshots/**, tests/integration/fixtures/reference_summaries.json

@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a reproducible problem with KovaX
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please do not include secrets or personal data.
+        For security vulnerabilities, follow the private reporting process in SECURITY.md instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps, scenario name, mode and duration if relevant.
+      placeholder: |
+        1. Open KovaX
+        2. Start ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: kovax-version
+    attributes:
+      label: KovaX version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: hermes-version
+    attributes:
+      label: Hermes Desktop version
+      placeholder: "1.0.3"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and display refresh rate
+      placeholder: "Windows 11, 60 Hz"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Logs, screenshots or other context
+      description: Screenshots or console output if available. Redact any private information.
+    validations:
+      required: false

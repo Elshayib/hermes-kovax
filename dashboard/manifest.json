@@ -1,0 +1,8 @@
+{
+  "name": "kovax",
+  "label": "KovaX",
+  "description": "Original local-first aim trainer game with 32 scenarios, benchmark ranks, routines, analytics and coaching.",
+  "version": "1.0.0",
+  "icon": "target",
+  "api": "plugin_api.py"
+}

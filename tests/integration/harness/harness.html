@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KovaX — QA Harness</title>
+  <link rel="stylesheet" href="/harness/harness.css">
+  <script>
+    // Headless Chromium has no real pointer lock; emulate the lock state so the
+    // plugin's real requestPointerLock/pointerlockchange flow runs in the harness.
+    // (Live Hermes Desktop pointer lock is not verified by this harness.)
+    (function () {
+      var lockedEl = null;
+      Object.defineProperty(Document.prototype, 'pointerLockElement', {
+        configurable: true,
+        get: function () { return lockedEl; }
+      });
+      HTMLCanvasElement.prototype.requestPointerLock = function () {
+        if (!this.isConnected) return Promise.reject(new Error('not connected'));
+        lockedEl = this;
+        var self = this;
+        setTimeout(function () {
+          try { document.dispatchEvent(new Event('pointerlockchange')); } catch (e) { /* ignore */ }
+        }, 0);
+        return Promise.resolve();
+      };
+      Document.prototype.exitPointerLock = function () {
+        lockedEl = null;
+        setTimeout(function () {
+          try { document.dispatchEvent(new Event('pointerlockchange')); } catch (e) { /* ignore */ }
+        }, 0);
+      };
+    })();
+  </script>
+  <script>
+    // QA instrumentation: counts real WebGL2 draw calls per rAF frame and
+    // records rAF intervals / callback duration for perf evidence.
+    (function () {
+      var stats = window.__KOVAX_GLSTATS = {
+        frames: 0, activeFrames: 0, maxDrawCalls: 0, lastFrameCalls: 0,
+        drawCallHist: {}, maxInstanceCount: 0, rafIntervals: [], cbMs: []
+      };
+      var proto = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype;
+      if (proto) {
+        var frameCalls = 0, frameMaxInst = 0;
+        ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced'].forEach(function (name) {
+          var orig = proto[name];
+          if (!orig) return;
+          proto[name] = function (mode, a, b, c, d) {
+            frameCalls++;
+            var inst = name.indexOf('Instanced') >= 0 ? (name === 'drawArraysInstanced' ? c : d) : 1;
+            if (inst > frameMaxInst) frameMaxInst = inst;
+            return orig.apply(this, arguments);
+          };
+        });
+        var raf = window.requestAnimationFrame.bind(window);
+        window.requestAnimationFrame = function (cb) {
+          return raf(function (ts) {
+            if (stats.lastTs) {
+              stats.rafIntervals.push(ts - stats.lastTs);
+              if (stats.rafIntervals.length > 4000) stats.rafIntervals.splice(0, 2000);
+            }
+            stats.lastTs = ts;
+            frameCalls = 0; frameMaxInst = 0;
+            var t0 = performance.now();
+            try { cb(ts); } finally {
+              var t1 = performance.now();
+              stats.frames++;
+              stats.lastFrameCalls = frameCalls;
+              if (frameCalls > stats.maxDrawCalls) stats.maxDrawCalls = frameCalls;
+              if (frameMaxInst > stats.maxInstanceCount) stats.maxInstanceCount = frameMaxInst;
+              if (frameCalls > 0) {
+                stats.activeFrames++;
+                stats.drawCallHist[frameCalls] = (stats.drawCallHist[frameCalls] || 0) + 1;
+                stats.cbMs.push(+(t1 - t0).toFixed(3));
+                if (stats.cbMs.length > 4000) stats.cbMs.splice(0, 2000);
+              }
+            }
+          });
+        };
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/harness/dist/harness.bundle.js"></script>
+</body>
+</html>
